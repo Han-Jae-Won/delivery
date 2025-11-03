@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>차량정보 - 배달의기수</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="../index.html" class="logo">
+                🚚 배달의기수
+            </a>
+
+            <button class="menu-toggle" aria-label="메뉴 열기">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="global-nav">
+                <ul class="nav-menu">
+                    <li><a href="../index.html">홈</a></li>
+                    <li><a href="./delivery-order.html">배송신청하기</a></li>
+                    <li><a href="./order-history.html">이용내역확인</a></li>
+                    <li><a href="./vehicle-info.html">차량정보</a></li>
+                    <li><a href="./dashboard.html">대시보드</a></li>
+                </ul>
+
+                <div class="nav-user">
+                    <a href="./mypage.html" class="btn btn-ghost btn-sm">마이페이지</a>
+                    <a href="./delivery-order.html" class="btn btn-primary btn-sm">배송신청</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="breadcrumb"></div>
+                <h1>차량정보</h1>
+                <p>화물에 맞는 최적의 차량을 선택하세요</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <ul class="tab-list">
+                    <li><button class="active" data-tab="all-vehicles">전체</button></li>
+                    <li><button data-tab="quick">퀵</button></li>
+                    <li><button data-tab="small">소형</button></li>
+                    <li><button data-tab="medium">중형</button></li>
+                    <li><button data-tab="large">대형</button></li>
+                </ul>
+            </div>
+
+            <!-- Vehicle Filter -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div style="display: flex; gap: var(--spacing-md); align-items: center; flex-wrap: wrap;">
+                        <span style="font-weight: var(--font-weight-medium);">빠른 필터:</span>
+                        <button class="btn btn-outline btn-sm" onclick="filterByType('all')">전체</button>
+                        <button class="btn btn-outline btn-sm" onclick="filterByType('퀵')">퀵서비스</button>
+                        <button class="btn btn-outline btn-sm" onclick="filterByType('소형')">소형차량</button>
+                        <button class="btn btn-outline btn-sm" onclick="filterByType('중형')">중형차량</button>
+                        <button class="btn btn-outline btn-sm" onclick="filterByType('대형')">대형차량</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vehicle Grid -->
+            <div class="grid grid-cols-3" id="vehicle-grid">
+                <!-- Vehicles will be loaded here -->
+            </div>
+
+            <!-- Vehicle Comparison Guide -->
+            <div class="section">
+                <h2 class="text-center mb-5">차량 선택 가이드</h2>
+
+                <div class="grid grid-cols-2">
+                    <div class="card">
+                        <h3>📦 소형 화물</h3>
+                        <p style="margin-bottom: var(--spacing-md);">서류, 소포, 소형 가전제품</p>
+                        <div style="display: flex; gap: var(--spacing-sm);">
+                            <span class="badge badge-info">오토바이</span>
+                            <span class="badge badge-info">다마스</span>
+                            <span class="badge badge-info">라보</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>📺 중형 화물</h3>
+                        <p style="margin-bottom: var(--spacing-md);">가구, 대형 가전, 사무용품</p>
+                        <div style="display: flex; gap: var(--spacing-sm);">
+                            <span class="badge badge-warning">1톤 카고</span>
+                            <span class="badge badge-warning">1톤 윙바디</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>🏢 대형 화물</h3>
+                        <p style="margin-bottom: var(--spacing-md);">대량 물품, 산업 자재</p>
+                        <div style="display: flex; gap: var(--spacing-sm);">
+                            <span class="badge badge-error">2.5톤</span>
+                            <span class="badge badge-error">5톤</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>💡 선택 팁</h3>
+                        <ul style="margin: 0; padding-left: var(--spacing-lg); color: var(--text-secondary);">
+                            <li>화물 크기를 정확히 측정하세요</li>
+                            <li>층수와 엘리베이터 유무를 고려하세요</li>
+                            <li>추가 상하차 인력이 필요한지 확인하세요</li>
+                            <li>궁금한 점은 고객센터에 문의하세요</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Vehicle Detail Modal -->
+    <div class="modal" id="vehicle-detail-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="vehicle-modal-title">차량 정보</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="vehicle-modal-content">
+                <!-- Vehicle details will be loaded here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="window.utils.closeModal('vehicle-detail-modal')">닫기</button>
+                <a href="./delivery-order.html" class="btn btn-primary">이 차량으로 신청하기</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-bottom">
+                <p>&copy; 2025 배달의기수(주). All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../assets/js/mockup-data.js"></script>
+    <script src="../assets/js/navigation.js"></script>
+    <script src="../assets/js/main.js"></script>
+
+    <script>
+        let allVehicles = [];
+
+        // Load vehicles
+        function loadVehicles() {
+            if (!window.mockupData || !window.mockupData.vehicles) return;
+
+            allVehicles = window.mockupData.vehicles;
+            displayVehicles(allVehicles);
+        }
+
+        function displayVehicles(vehicles) {
+            const grid = document.getElementById('vehicle-grid');
+            grid.innerHTML = '';
+
+            vehicles.forEach(vehicle => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.style.cursor = 'pointer';
+                card.onclick = () => showVehicleDetail(vehicle.id);
+
+                const specs = [];
+                if (vehicle.width) specs.push(`가로 ${vehicle.width}cm`);
+                if (vehicle.length) specs.push(`길이 ${vehicle.length}cm`);
+                if (vehicle.height) specs.push(`높이 ${vehicle.height}cm`);
+
+                card.innerHTML = `
+                    <div style="text-align: center; margin-bottom: var(--spacing-md);">
+                        <div style="font-size: 4rem; margin-bottom: var(--spacing-md);">🚚</div>
+                        <span class="badge badge-${getVehicleBadgeType(vehicle.type)}">${vehicle.type}</span>
+                    </div>
+                    <h3 style="text-align: center; margin-bottom: var(--spacing-sm);">${vehicle.name}</h3>
+                    ${specs.length > 0 ? `
+                    <div style="font-size: var(--font-size-sm); color: var(--text-secondary); text-align: center; margin-bottom: var(--spacing-md);">
+                        ${specs.join(' × ')}
+                    </div>
+                    ` : ''}
+                    <div style="text-align: center; font-size: var(--font-size-xl); font-weight: var(--font-weight-bold); color: var(--primary-color); margin-bottom: var(--spacing-md);">
+                        ${window.utils.formatCurrency(vehicle.basePrice)}~
+                    </div>
+                    <button class="btn btn-primary btn-sm btn-full" onclick="event.stopPropagation(); showVehicleDetail(${vehicle.id})">
+                        상세보기
+                    </button>
+                `;
+
+                grid.appendChild(card);
+            });
+
+            if (vehicles.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1 / -1;">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">🚚</div>
+                            <h3>해당 조건의 차량이 없습니다</h3>
+                            <p>다른 필터를 선택해보세요</p>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function getVehicleBadgeType(type) {
+            const typeMap = {
+                '퀵': 'success',
+                '소형': 'info',
+                '중형': 'warning',
+                '대형': 'error'
+            };
+            return typeMap[type] || 'neutral';
+        }
+
+        function filterByType(type) {
+            if (type === 'all') {
+                displayVehicles(allVehicles);
+            } else {
+                const filtered = allVehicles.filter(v => v.type === type);
+                displayVehicles(filtered);
+            }
+
+            window.utils.showToast(`${type === 'all' ? '전체' : type} 차량 필터 적용`, 'info', 2000);
+        }
+
+        function showVehicleDetail(vehicleId) {
+            const vehicle = allVehicles.find(v => v.id === vehicleId);
+            if (!vehicle) return;
+
+            document.getElementById('vehicle-modal-title').textContent = vehicle.name;
+
+            const specs = [];
+            if (vehicle.width) specs.push({ label: '가로', value: `${vehicle.width}cm` });
+            if (vehicle.length) specs.push({ label: '길이', value: `${vehicle.length}cm` });
+            if (vehicle.height) specs.push({ label: '높이', value: `${vehicle.height}cm` });
+
+            const modalContent = document.getElementById('vehicle-modal-content');
+            modalContent.innerHTML = `
+                <div style="text-align: center; margin-bottom: var(--spacing-lg);">
+                    <div style="font-size: 6rem; margin-bottom: var(--spacing-md);">🚚</div>
+                    <span class="badge badge-${getVehicleBadgeType(vehicle.type)}">${vehicle.type}</span>
+                </div>
+
+                <div style="display: grid; gap: var(--spacing-lg);">
+                    <div>
+                        <h4 style="margin-bottom: var(--spacing-md);">차량 사양</h4>
+                        <div style="display: grid; gap: var(--spacing-sm);">
+                            <div style="display: flex; justify-content: space-between; padding: var(--spacing-sm); background: var(--surface-hover); border-radius: var(--radius-md);">
+                                <span style="color: var(--text-secondary);">차량명:</span>
+                                <span style="font-weight: var(--font-weight-medium);">${vehicle.name}</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: var(--spacing-sm); background: var(--surface-hover); border-radius: var(--radius-md);">
+                                <span style="color: var(--text-secondary);">차량 유형:</span>
+                                <span style="font-weight: var(--font-weight-medium);">${vehicle.type}</span>
+                            </div>
+                            ${specs.map(spec => `
+                            <div style="display: flex; justify-content: space-between; padding: var(--spacing-sm); background: var(--surface-hover); border-radius: var(--radius-md);">
+                                <span style="color: var(--text-secondary);">적재함 ${spec.label}:</span>
+                                <span style="font-weight: var(--font-weight-medium);">${spec.value}</span>
+                            </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 style="margin-bottom: var(--spacing-md);">요금 정보</h4>
+                        <div style="background: var(--primary-gradient); color: white; padding: var(--spacing-lg); border-radius: var(--radius-lg); text-align: center;">
+                            <div style="font-size: var(--font-size-sm); opacity: 0.9; margin-bottom: var(--spacing-xs);">기본 요금 (출발 기준)</div>
+                            <div style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold);">
+                                ${window.utils.formatCurrency(vehicle.basePrice)}
+                            </div>
+                            <div style="font-size: var(--font-size-xs); opacity: 0.8; margin-top: var(--spacing-sm);">* 거리 및 시간에 따라 추가 요금이 발생할 수 있습니다</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 style="margin-bottom: var(--spacing-md);">추천 화물</h4>
+                        <ul style="margin: 0; padding-left: var(--spacing-lg); color: var(--text-secondary); line-height: var(--line-height-relaxed);">
+                            ${getRecommendedCargo(vehicle.type).map(item => `<li>${item}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+
+            window.utils.openModal('vehicle-detail-modal');
+        }
+
+        function getRecommendedCargo(type) {
+            const recommendations = {
+                '퀵': ['서류 배송', '소포 배송', '긴급 배송'],
+                '소형': ['소형 가전제품', '소량의 생활용품', '택배 물품', '소형 가구'],
+                '중형': ['중형 가구', '대형 가전제품', '사무용품', '이사 화물 (소량)'],
+                '대형': ['대량 물품', '산업 자재', '대형 가구', '이사 화물 (대량)']
+            };
+            return recommendations[type] || ['다양한 화물'];
+        }
+
+        // Initialize
+        loadVehicles();
+    </script>
+</body>
+</html>

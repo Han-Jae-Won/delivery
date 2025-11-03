@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>설정 - 배달의기수</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="../index.html" class="logo">
+                🚚 배달의기수
+            </a>
+
+            <button class="menu-toggle" aria-label="메뉴 열기">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="global-nav">
+                <ul class="nav-menu">
+                    <li><a href="../index.html">홈</a></li>
+                    <li><a href="./delivery-order.html">배송신청하기</a></li>
+                    <li><a href="./order-history.html">이용내역확인</a></li>
+                    <li><a href="./vehicle-info.html">차량정보</a></li>
+                    <li><a href="./dashboard.html">대시보드</a></li>
+                </ul>
+
+                <div class="nav-user">
+                    <a href="./mypage.html" class="btn btn-ghost btn-sm">마이페이지</a>
+                    <a href="./delivery-order.html" class="btn btn-primary btn-sm">배송신청</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container" style="max-width: 900px;">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="breadcrumb"></div>
+                <h1>설정</h1>
+                <p>계정 정보 및 알림 설정을 관리하세요</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <ul class="tab-list">
+                    <li><button class="active" data-tab="profile">프로필</button></li>
+                    <li><button data-tab="payment">결제수단</button></li>
+                    <li><button data-tab="notifications">알림</button></li>
+                    <li><button data-tab="security">보안</button></li>
+                </ul>
+            </div>
+
+            <!-- Tab Panel: Profile -->
+            <div class="tab-panel active" id="profile">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">기본 정보</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="profile-form">
+                            <div class="form-group">
+                                <label class="form-label required">이름</label>
+                                <input type="text" class="form-input" name="name" value="홍길동" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label required">이메일</label>
+                                <input type="email" class="form-input" name="email" value="hong@example.com" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label required">전화번호</label>
+                                <input type="tel" class="form-input" name="phone" value="010-1234-5678" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">회원 유형</label>
+                                <select class="form-select" name="role">
+                                    <option value="회원" selected>개인 회원</option>
+                                    <option value="법인">법인 회원</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">사업자등록번호 (법인 회원만)</label>
+                                <input type="text" class="form-input" name="business-number" placeholder="000-00-00000">
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">변경사항 저장</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Panel: Payment -->
+            <div class="tab-panel" id="payment">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <h3 class="card-title">등록된 카드</h3>
+                            <button class="btn btn-primary btn-sm" onclick="window.utils.showToast('카드 추가 기능은 준비중입니다', 'info')">
+                                + 새 카드 추가
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="payment-cards-list">
+                            <!-- Cards will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">결제 설정</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-check">
+                            <input type="checkbox" id="auto-payment" checked>
+                            <label for="auto-payment">자동 결제 사용</label>
+                        </div>
+                        <span class="form-help">기본 카드로 자동 결제됩니다</span>
+
+                        <div class="form-check mt-3">
+                            <input type="checkbox" id="mileage-auto-use">
+                            <label for="mileage-auto-use">마일리지 자동 사용</label>
+                        </div>
+                        <span class="form-help">결제 시 보유 마일리지를 자동으로 사용합니다</span>
+
+                        <button class="btn btn-primary mt-4" onclick="savePaymentSettings()">저장</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Panel: Notifications -->
+            <div class="tab-panel" id="notifications">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">알림 설정</h3>
+                    </div>
+                    <div class="card-body">
+                        <h4 style="margin-bottom: var(--spacing-md); font-size: var(--font-size-base);">SMS 알림</h4>
+
+                        <div class="form-check">
+                            <input type="checkbox" id="notify-order" checked>
+                            <label for="notify-order">주문 접수 알림</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input type="checkbox" id="notify-pickup" checked>
+                            <label for="notify-pickup">상차 완료 알림</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input type="checkbox" id="notify-delivery" checked>
+                            <label for="notify-delivery">배송 완료 알림</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input type="checkbox" id="notify-payment" checked>
+                            <label for="notify-payment">결제 완료 알림</label>
+                        </div>
+
+                        <hr style="margin: var(--spacing-lg) 0;">
+
+                        <h4 style="margin-bottom: var(--spacing-md); font-size: var(--font-size-base);">이메일 알림</h4>
+
+                        <div class="form-check">
+                            <input type="checkbox" id="email-order">
+                            <label for="email-order">주문 내역 이메일 발송</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input type="checkbox" id="email-receipt" checked>
+                            <label for="email-receipt">영수증 이메일 발송</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input type="checkbox" id="email-marketing">
+                            <label for="email-marketing">마케팅 정보 수신 (선택)</label>
+                        </div>
+
+                        <hr style="margin: var(--spacing-lg) 0;">
+
+                        <h4 style="margin-bottom: var(--spacing-md); font-size: var(--font-size-base);">푸시 알림</h4>
+
+                        <div class="form-check">
+                            <input type="checkbox" id="push-all" checked>
+                            <label for="push-all">모든 푸시 알림 받기</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input type="checkbox" id="push-promo">
+                            <label for="push-promo">이벤트 및 프로모션 알림</label>
+                        </div>
+
+                        <button class="btn btn-primary mt-4" onclick="saveNotificationSettings()">저장</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Panel: Security -->
+            <div class="tab-panel" id="security">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h3 class="card-title">비밀번호 변경</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="password-form">
+                            <div class="form-group">
+                                <label class="form-label required">현재 비밀번호</label>
+                                <input type="password" class="form-input" name="current-password" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label required">새 비밀번호</label>
+                                <input type="password" class="form-input" name="new-password" minlength="8" required>
+                                <span class="form-help">최소 8자 이상, 영문/숫자/특수문자 조합</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label required">새 비밀번호 확인</label>
+                                <input type="password" class="form-input" name="confirm-password" minlength="8" required>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">비밀번호 변경</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h3 class="card-title">로그인 기록</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>일시</th>
+                                        <th>디바이스</th>
+                                        <th>IP 주소</th>
+                                        <th>위치</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>2025-11-03 10:30</td>
+                                        <td>Chrome (Windows)</td>
+                                        <td>192.168.1.1</td>
+                                        <td>서울, 대한민국</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2025-11-02 15:20</td>
+                                        <td>Safari (iPhone)</td>
+                                        <td>192.168.1.100</td>
+                                        <td>서울, 대한민국</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2025-11-01 09:15</td>
+                                        <td>Chrome (Windows)</td>
+                                        <td>192.168.1.1</td>
+                                        <td>서울, 대한민국</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">계정 관리</h3>
+                    </div>
+                    <div class="card-body">
+                        <button class="btn btn-outline" onclick="logoutAll()">모든 기기에서 로그아웃</button>
+                        <button class="btn btn-outline" style="border-color: var(--error-color); color: var(--error-color);" onclick="deleteAccount()">
+                            계정 탈퇴
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-bottom">
+                <p>&copy; 2025 배달의기수(주). All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../assets/js/mockup-data.js"></script>
+    <script src="../assets/js/navigation.js"></script>
+    <script src="../assets/js/main.js"></script>
+
+    <script>
+        // Load payment cards
+        function loadPaymentCards() {
+            const container = document.getElementById('payment-cards-list');
+
+            if (window.mockupData && window.mockupData.cards) {
+                container.innerHTML = '';
+
+                window.mockupData.cards.forEach(card => {
+                    const cardElement = document.createElement('div');
+                    cardElement.style.cssText = 'padding: var(--spacing-lg); border: 1px solid var(--border-color); border-radius: var(--radius-md); margin-bottom: var(--spacing-md);';
+                    cardElement.innerHTML = `
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <div style="font-weight: var(--font-weight-semibold); margin-bottom: var(--spacing-xs);">
+                                    ${card.bankName}
+                                    ${card.isDefault ? '<span class="badge badge-info" style="margin-left: var(--spacing-sm);">기본</span>' : ''}
+                                </div>
+                                <div style="color: var(--text-secondary); font-size: var(--font-size-sm);">
+                                    **** **** **** ${card.last4} | 유효기간: ${card.expiry}
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: var(--spacing-sm);">
+                                ${!card.isDefault ? `<button class="btn btn-outline btn-sm" onclick="setDefaultCard(${card.id})">기본으로 설정</button>` : ''}
+                                <button class="btn btn-outline btn-sm" style="border-color: var(--error-color); color: var(--error-color);" onclick="deleteCard(${card.id})">삭제</button>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(cardElement);
+                });
+            }
+        }
+
+        // Form handlers
+        document.getElementById('profile-form')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (window.utils.validateForm(e.target)) {
+                window.utils.showLoading('body');
+                setTimeout(() => {
+                    window.utils.hideLoading('body');
+                    window.utils.showToast('프로필이 업데이트되었습니다', 'success');
+                }, 1000);
+            }
+        });
+
+        document.getElementById('password-form')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newPassword = e.target.elements['new-password'].value;
+            const confirmPassword = e.target.elements['confirm-password'].value;
+
+            if (newPassword !== confirmPassword) {
+                window.utils.showToast('비밀번호가 일치하지 않습니다', 'error');
+                return;
+            }
+
+            if (window.utils.validateForm(e.target)) {
+                window.utils.showLoading('body');
+                setTimeout(() => {
+                    window.utils.hideLoading('body');
+                    window.utils.showToast('비밀번호가 변경되었습니다', 'success');
+                    e.target.reset();
+                }, 1000);
+            }
+        });
+
+        // Actions
+        function savePaymentSettings() {
+            window.utils.showToast('결제 설정이 저장되었습니다', 'success');
+        }
+
+        function saveNotificationSettings() {
+            window.utils.showToast('알림 설정이 저장되었습니다', 'success');
+        }
+
+        function setDefaultCard(id) {
+            window.utils.showToast('기본 카드가 변경되었습니다', 'success');
+            setTimeout(() => loadPaymentCards(), 500);
+        }
+
+        function deleteCard(id) {
+            if (confirm('이 카드를 삭제하시겠습니까?')) {
+                window.utils.showToast('카드가 삭제되었습니다', 'success');
+                setTimeout(() => loadPaymentCards(), 500);
+            }
+        }
+
+        function logoutAll() {
+            if (confirm('모든 기기에서 로그아웃하시겠습니까?')) {
+                window.utils.showToast('모든 기기에서 로그아웃되었습니다', 'success');
+            }
+        }
+
+        function deleteAccount() {
+            const confirmed = confirm('정말로 계정을 탈퇴하시겠습니까?\n\n탈퇴 시 모든 데이터가 삭제되며 복구할 수 없습니다.');
+            if (confirmed) {
+                const doubleConfirm = prompt('계정 탈퇴를 진행하려면 "탈퇴"를 입력하세요:');
+                if (doubleConfirm === '탈퇴') {
+                    window.utils.showToast('계정 탈퇴가 처리되었습니다', 'success');
+                    setTimeout(() => {
+                        window.location.href = '../index.html';
+                    }, 2000);
+                }
+            }
+        }
+
+        // Initialize
+        loadPaymentCards();
+    </script>
+</body>
+</html>

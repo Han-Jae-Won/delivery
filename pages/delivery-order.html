@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>배송신청하기 - 배달의기수</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="../index.html" class="logo">
+                🚚 배달의기수
+            </a>
+
+            <button class="menu-toggle" aria-label="메뉴 열기">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="global-nav">
+                <ul class="nav-menu">
+                    <li><a href="../index.html">홈</a></li>
+                    <li><a href="./delivery-order.html">배송신청하기</a></li>
+                    <li><a href="./order-history.html">이용내역확인</a></li>
+                    <li><a href="./vehicle-info.html">차량정보</a></li>
+                    <li><a href="./dashboard.html">대시보드</a></li>
+                </ul>
+
+                <div class="nav-user">
+                    <a href="./mypage.html" class="btn btn-ghost btn-sm">마이페이지</a>
+                    <a href="./delivery-order.html" class="btn btn-primary btn-sm">배송신청</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container" style="max-width: 900px;">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="breadcrumb"></div>
+                <h1>배송신청하기</h1>
+                <p>출발지와 도착지를 입력하고 적합한 차량을 선택하세요</p>
+            </div>
+
+            <!-- Stepper -->
+            <div class="stepper">
+                <div class="step active" id="step-1">
+                    <div class="step-number">1</div>
+                    <span class="step-label">배송정보</span>
+                </div>
+                <div class="step" id="step-2">
+                    <div class="step-number">2</div>
+                    <span class="step-label">차량선택</span>
+                </div>
+                <div class="step" id="step-3">
+                    <div class="step-number">3</div>
+                    <span class="step-label">요금확인</span>
+                </div>
+                <div class="step" id="step-4">
+                    <div class="step-number">4</div>
+                    <span class="step-label">결제</span>
+                </div>
+            </div>
+
+            <!-- Step 1: Delivery Information -->
+            <div class="card" id="step-content-1">
+                <div class="card-header">
+                    <h3 class="card-title">배송 정보 입력</h3>
+                </div>
+                <div class="card-body">
+                    <form id="delivery-info-form">
+                        <div class="form-group">
+                            <label class="form-label required">출발지</label>
+                            <input type="text" class="form-input" name="from" id="from-address" placeholder="예: 서울시 강남구 테헤란로 123" required>
+                            <span class="form-help">상세 주소까지 정확히 입력해주세요</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">출발지 상세 정보</label>
+                            <textarea class="form-textarea" name="from-detail" placeholder="층수, 엘리베이터 유무 등 추가 정보"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label required">도착지</label>
+                            <input type="text" class="form-input" name="to" id="to-address" placeholder="예: 서울시 송파구 올림픽로 456" required>
+                            <span class="form-help">상세 주소까지 정확히 입력해주세요</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">도착지 상세 정보</label>
+                            <textarea class="form-textarea" name="to-detail" placeholder="층수, 엘리베이터 유무 등 추가 정보"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-2">
+                            <div class="form-group">
+                                <label class="form-label required">발송인 이름</label>
+                                <input type="text" class="form-input" name="sender-name" value="홍길동" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label required">발송인 전화번호</label>
+                                <input type="tel" class="form-input" name="sender-phone" value="010-1234-5678" required>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2">
+                            <div class="form-group">
+                                <label class="form-label required">수령인 이름</label>
+                                <input type="text" class="form-input" name="receiver-name" placeholder="수령인 이름" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label required">수령인 전화번호</label>
+                                <input type="tel" class="form-input" name="receiver-phone" placeholder="010-0000-0000" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">특이사항</label>
+                            <textarea class="form-textarea" name="notes" placeholder="배송 시 주의사항이나 요청사항을 입력해주세요"></textarea>
+                        </div>
+
+                        <button type="button" class="btn btn-primary btn-lg btn-full" onclick="goToStep(2)">
+                            다음 단계 →
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Step 2: Vehicle Selection -->
+            <div class="card hidden" id="step-content-2">
+                <div class="card-header">
+                    <h3 class="card-title">차량 선택</h3>
+                </div>
+                <div class="card-body">
+                    <div id="vehicle-selection" style="display: grid; gap: var(--spacing-md);">
+                        <!-- Vehicle options will be loaded here -->
+                    </div>
+
+                    <div style="display: flex; gap: var(--spacing-md); margin-top: var(--spacing-lg);">
+                        <button type="button" class="btn btn-outline btn-lg" onclick="goToStep(1)">
+                            ← 이전
+                        </button>
+                        <button type="button" class="btn btn-primary btn-lg btn-full" onclick="goToStep(3)">
+                            다음 단계 →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Price Confirmation -->
+            <div class="card hidden" id="step-content-3">
+                <div class="card-header">
+                    <h3 class="card-title">요금 확인</h3>
+                </div>
+                <div class="card-body">
+                    <div style="background: var(--surface-hover); padding: var(--spacing-lg); border-radius: var(--radius-lg); margin-bottom: var(--spacing-lg);">
+                        <h4 style="margin-bottom: var(--spacing-md);">배송 정보</h4>
+                        <div style="display: grid; gap: var(--spacing-sm); font-size: var(--font-size-sm);">
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="color: var(--text-secondary);">출발지:</span>
+                                <span id="summary-from"></span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="color: var(--text-secondary);">도착지:</span>
+                                <span id="summary-to"></span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="color: var(--text-secondary);">선택 차량:</span>
+                                <span id="summary-vehicle"></span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="color: var(--text-secondary);">예상 거리:</span>
+                                <span id="summary-distance">25.5km</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background: var(--surface-hover); padding: var(--spacing-lg); border-radius: var(--radius-lg); margin-bottom: var(--spacing-lg);">
+                        <h4 style="margin-bottom: var(--spacing-md);">요금 상세</h4>
+                        <div style="display: grid; gap: var(--spacing-sm);">
+                            <div style="display: flex; justify-content: space-between;">
+                                <span>기본 요금</span>
+                                <span id="price-base">35,000원</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span>거리 요금</span>
+                                <span id="price-distance">15,000원</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span>시간 요금</span>
+                                <span id="price-time">5,000원</span>
+                            </div>
+                            <div style="border-top: 2px solid var(--border-color); padding-top: var(--spacing-md); margin-top: var(--spacing-md); display: flex; justify-content: space-between; font-size: var(--font-size-xl); font-weight: var(--font-weight-bold); color: var(--primary-color);">
+                                <span>총 요금</span>
+                                <span id="price-total">55,000원</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-check">
+                        <input type="checkbox" id="agree-terms" required>
+                        <label for="agree-terms">이용약관 및 개인정보처리방침에 동의합니다</label>
+                    </div>
+
+                    <div style="display: flex; gap: var(--spacing-md); margin-top: var(--spacing-lg);">
+                        <button type="button" class="btn btn-outline btn-lg" onclick="goToStep(2)">
+                            ← 이전
+                        </button>
+                        <button type="button" class="btn btn-primary btn-lg btn-full" onclick="goToStep(4)">
+                            결제하기 →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4: Payment -->
+            <div class="card hidden" id="step-content-4">
+                <div class="card-header">
+                    <h3 class="card-title">결제 방법 선택</h3>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label class="form-label required">결제 수단</label>
+                        <select class="form-select" name="payment-method" id="payment-method">
+                            <option value="card">신용카드</option>
+                            <option value="mileage">마일리지 (보유: 25,000원)</option>
+                            <option value="mixed">신용카드 + 마일리지</option>
+                        </select>
+                    </div>
+
+                    <div id="card-list" style="margin-bottom: var(--spacing-lg);">
+                        <!-- Saved cards will be loaded here -->
+                    </div>
+
+                    <div style="display: flex; gap: var(--spacing-md);">
+                        <button type="button" class="btn btn-outline btn-lg" onclick="goToStep(3)">
+                            ← 이전
+                        </button>
+                        <button type="button" class="btn btn-primary btn-lg btn-full" onclick="completeOrder()">
+                            결제 완료
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-bottom">
+                <p>&copy; 2025 배달의기수(주). All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../assets/js/mockup-data.js"></script>
+    <script src="../assets/js/navigation.js"></script>
+    <script src="../assets/js/main.js"></script>
+
+    <script>
+        let selectedVehicle = null;
+
+        // Step navigation
+        function goToStep(stepNumber) {
+            // Validate current step
+            const currentStep = getCurrentStep();
+
+            if (stepNumber > currentStep) {
+                if (currentStep === 1 && !validateStep1()) {
+                    return;
+                }
+                if (currentStep === 2 && !selectedVehicle) {
+                    window.utils.showToast('차량을 선택해주세요', 'warning');
+                    return;
+                }
+                if (currentStep === 3 && !document.getElementById('agree-terms').checked) {
+                    window.utils.showToast('이용약관에 동의해주세요', 'warning');
+                    return;
+                }
+            }
+
+            // Hide all steps
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`step-content-${i}`).classList.add('hidden');
+                document.getElementById(`step-${i}`).classList.remove('active', 'completed');
+            }
+
+            // Show target step
+            document.getElementById(`step-content-${stepNumber}`).classList.remove('hidden');
+            document.getElementById(`step-${stepNumber}`).classList.add('active');
+
+            // Mark previous steps as completed
+            for (let i = 1; i < stepNumber; i++) {
+                document.getElementById(`step-${i}`).classList.add('completed');
+            }
+
+            // Load step content
+            if (stepNumber === 2) {
+                loadVehicles();
+            } else if (stepNumber === 3) {
+                loadPriceSummary();
+            } else if (stepNumber === 4) {
+                loadPaymentOptions();
+            }
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function getCurrentStep() {
+            for (let i = 1; i <= 4; i++) {
+                if (document.getElementById(`step-${i}`).classList.contains('active')) {
+                    return i;
+                }
+            }
+            return 1;
+        }
+
+        function validateStep1() {
+            const form = document.getElementById('delivery-info-form');
+            if (!window.utils.validateForm(form)) {
+                return false;
+            }
+            return true;
+        }
+
+        function loadVehicles() {
+            const container = document.getElementById('vehicle-selection');
+            container.innerHTML = '';
+
+            if (window.mockupData && window.mockupData.vehicles) {
+                window.mockupData.vehicles.forEach(vehicle => {
+                    const vehicleCard = `
+                        <div class="card" style="cursor: pointer; transition: all var(--transition-fast);"
+                             onclick="selectVehicle(${vehicle.id})"
+                             id="vehicle-${vehicle.id}">
+                            <div style="display: flex; gap: var(--spacing-lg); align-items: center;">
+                                <div style="font-size: 3rem;">🚚</div>
+                                <div style="flex: 1;">
+                                    <h4 style="margin-bottom: var(--spacing-xs);">${vehicle.name}</h4>
+                                    <p style="color: var(--text-secondary); font-size: var(--font-size-sm); margin-bottom: var(--spacing-xs);">
+                                        ${vehicle.type} | 기본 요금: ${window.utils.formatCurrency(vehicle.basePrice)}
+                                    </p>
+                                    ${vehicle.width ? `<p style="color: var(--text-tertiary); font-size: var(--font-size-xs);">
+                                        적재함: 가로 ${vehicle.width}cm × 길이 ${vehicle.length}cm ${vehicle.height ? '× 높이 ' + vehicle.height + 'cm' : ''}
+                                    </p>` : ''}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    container.innerHTML += vehicleCard;
+                });
+            }
+        }
+
+        function selectVehicle(vehicleId) {
+            // Remove previous selection
+            document.querySelectorAll('[id^="vehicle-"]').forEach(card => {
+                card.style.border = '';
+                card.style.boxShadow = '';
+            });
+
+            // Highlight selected
+            const card = document.getElementById(`vehicle-${vehicleId}`);
+            card.style.border = '2px solid var(--primary-color)';
+            card.style.boxShadow = 'var(--shadow-lg)';
+
+            selectedVehicle = window.mockupData.vehicles.find(v => v.id === vehicleId);
+            window.utils.showToast(`${selectedVehicle.name} 선택됨`, 'success', 2000);
+        }
+
+        function loadPriceSummary() {
+            const fromAddress = document.getElementById('from-address').value;
+            const toAddress = document.getElementById('to-address').value;
+
+            document.getElementById('summary-from').textContent = fromAddress;
+            document.getElementById('summary-to').textContent = toAddress;
+            document.getElementById('summary-vehicle').textContent = selectedVehicle.name;
+
+            // Use mockup price data
+            if (window.mockupData && window.mockupData.priceEstimate) {
+                const price = window.mockupData.priceEstimate;
+                document.getElementById('price-base').textContent = window.utils.formatCurrency(price.basePrice);
+                document.getElementById('price-distance').textContent = window.utils.formatCurrency(price.distanceCharge);
+                document.getElementById('price-time').textContent = window.utils.formatCurrency(price.timeCharge);
+                document.getElementById('price-total').textContent = window.utils.formatCurrency(price.totalPrice);
+                document.getElementById('summary-distance').textContent = price.distance + 'km';
+            }
+        }
+
+        function loadPaymentOptions() {
+            const cardList = document.getElementById('card-list');
+            cardList.innerHTML = '<h4 style="margin-bottom: var(--spacing-md);">등록된 카드</h4>';
+
+            if (window.mockupData && window.mockupData.cards) {
+                window.mockupData.cards.forEach(card => {
+                    const cardHTML = `
+                        <div class="form-check">
+                            <input type="radio" name="selected-card" value="${card.id}" ${card.isDefault ? 'checked' : ''}>
+                            <label>
+                                ${card.bankName} (**** ${card.last4}) - 유효기간: ${card.expiry}
+                                ${card.isDefault ? '<span class="badge badge-info">기본카드</span>' : ''}
+                            </label>
+                        </div>
+                    `;
+                    cardList.innerHTML += cardHTML;
+                });
+            }
+
+            cardList.innerHTML += `<button type="button" class="btn btn-outline btn-sm mt-3" onclick="window.utils.showToast('카드 추가 기능은 준비중입니다', 'info')">+ 새 카드 추가</button>`;
+        }
+
+        function completeOrder() {
+            const paymentMethod = document.getElementById('payment-method').value;
+
+            window.utils.showLoading('body');
+
+            setTimeout(() => {
+                window.utils.hideLoading('body');
+                window.utils.showToast('배송 신청이 완료되었습니다!', 'success', 3000);
+
+                setTimeout(() => {
+                    window.location.href = './order-history.html';
+                }, 2000);
+            }, 1500);
+        }
+    </script>
+</body>
+</html>

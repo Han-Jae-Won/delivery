@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이용내역확인 - 배달의기수</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="../index.html" class="logo">
+                🚚 배달의기수
+            </a>
+
+            <button class="menu-toggle" aria-label="메뉴 열기">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="global-nav">
+                <ul class="nav-menu">
+                    <li><a href="../index.html">홈</a></li>
+                    <li><a href="./delivery-order.html">배송신청하기</a></li>
+                    <li><a href="./order-history.html">이용내역확인</a></li>
+                    <li><a href="./vehicle-info.html">차량정보</a></li>
+                    <li><a href="./dashboard.html">대시보드</a></li>
+                </ul>
+
+                <div class="nav-user">
+                    <a href="./mypage.html" class="btn btn-ghost btn-sm">마이페이지</a>
+                    <a href="./delivery-order.html" class="btn btn-primary btn-sm">배송신청</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="breadcrumb"></div>
+                <h1>이용내역확인</h1>
+                <p>배송 주문 내역 및 진행 상황을 확인하세요</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <ul class="tab-list">
+                    <li><button class="active" data-tab="all-orders">전체</button></li>
+                    <li><button data-tab="ongoing-orders">진행중</button></li>
+                    <li><button data-tab="completed-orders">완료</button></li>
+                    <li><button data-tab="cancelled-orders">취소</button></li>
+                </ul>
+            </div>
+
+            <!-- Tab Panel: All Orders -->
+            <div class="tab-panel active" id="all-orders">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="table-actions">
+                            <div class="table-search">
+                                <input type="text" class="form-input" placeholder="주문번호, 주소 검색..." data-table="orders-table-all">
+                            </div>
+                            <div style="display: flex; gap: var(--spacing-sm);">
+                                <select class="form-select" onchange="filterOrders(this.value, 'all')">
+                                    <option value="">전체 기간</option>
+                                    <option value="today">오늘</option>
+                                    <option value="week">최근 7일</option>
+                                    <option value="month">최근 30일</option>
+                                </select>
+                                <button class="btn btn-outline btn-sm" onclick="exportOrders()">
+                                    엑셀 다운로드
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table class="data-table" id="orders-table-all">
+                                <thead>
+                                    <tr>
+                                        <th>주문번호</th>
+                                        <th>차량</th>
+                                        <th>출발지</th>
+                                        <th>도착지</th>
+                                        <th>거리</th>
+                                        <th>요금</th>
+                                        <th>결제방법</th>
+                                        <th>상태</th>
+                                        <th>주문일시</th>
+                                        <th>액션</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Orders will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Panel: Ongoing Orders -->
+            <div class="tab-panel" id="ongoing-orders">
+                <div class="grid grid-cols-2" id="ongoing-orders-grid">
+                    <!-- Ongoing orders will be loaded here as cards -->
+                </div>
+            </div>
+
+            <!-- Tab Panel: Completed Orders -->
+            <div class="tab-panel" id="completed-orders">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table class="data-table" id="orders-table-completed">
+                                <thead>
+                                    <tr>
+                                        <th>주문번호</th>
+                                        <th>차량</th>
+                                        <th>거리</th>
+                                        <th>요금</th>
+                                        <th>완료일시</th>
+                                        <th>액션</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Completed orders will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Panel: Cancelled Orders -->
+            <div class="tab-panel" id="cancelled-orders">
+                <div class="empty-state">
+                    <div class="empty-state-icon">📦</div>
+                    <h3>취소된 주문이 없습니다</h3>
+                    <p>취소 내역이 표시됩니다</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Order Detail Modal -->
+    <div class="modal" id="order-detail-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">주문 상세</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="order-detail-content">
+                <!-- Order details will be loaded here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="window.utils.closeModal('order-detail-modal')">닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-bottom">
+                <p>&copy; 2025 배달의기수(주). All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../assets/js/mockup-data.js"></script>
+    <script src="../assets/js/navigation.js"></script>
+    <script src="../assets/js/main.js"></script>
+
+    <script>
+        // Load all orders
+        function loadOrders() {
+            if (!window.mockupData || !window.mockupData.orders) return;
+
+            const tableBodyAll = document.querySelector('#orders-table-all tbody');
+            const tableBodyCompleted = document.querySelector('#orders-table-completed tbody');
+            const ongoingGrid = document.getElementById('ongoing-orders-grid');
+
+            tableBodyAll.innerHTML = '';
+            tableBodyCompleted.innerHTML = '';
+            ongoingGrid.innerHTML = '';
+
+            window.mockupData.orders.forEach(order => {
+                // All orders table
+                const rowAll = document.createElement('tr');
+                rowAll.innerHTML = `
+                    <td><strong>#${order.id}</strong></td>
+                    <td>${order.vehicle}</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${order.from}</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${order.to}</td>
+                    <td>${order.distance}km</td>
+                    <td>${window.utils.formatCurrency(order.price)}</td>
+                    <td>${order.paymentMethod}</td>
+                    <td>${window.utils.getStatusBadge(order.status)}</td>
+                    <td>${order.createdAt}</td>
+                    <td>
+                        <button class="btn btn-ghost btn-sm" onclick="showOrderDetail(${order.id})">상세</button>
+                    </td>
+                `;
+                tableBodyAll.appendChild(rowAll);
+
+                // Ongoing orders as cards
+                if (order.status === '배송중' || order.status === '배송대기') {
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.innerHTML = `
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: var(--spacing-md);">
+                            <div>
+                                <h4 style="margin-bottom: var(--spacing-xs);">주문 #${order.id}</h4>
+                                ${window.utils.getStatusBadge(order.status)}
+                            </div>
+                            <div style="font-size: var(--font-size-xl); font-weight: var(--font-weight-bold); color: var(--primary-color);">
+                                ${window.utils.formatCurrency(order.price)}
+                            </div>
+                        </div>
+                        <div style="display: grid; gap: var(--spacing-sm); margin-bottom: var(--spacing-md);">
+                            <div style="display: flex; gap: var(--spacing-sm);">
+                                <span style="color: var(--text-secondary);">📍 출발:</span>
+                                <span>${order.from}</span>
+                            </div>
+                            <div style="display: flex; gap: var(--spacing-sm);">
+                                <span style="color: var(--text-secondary);">📍 도착:</span>
+                                <span>${order.to}</span>
+                            </div>
+                            <div style="display: flex; gap: var(--spacing-sm);">
+                                <span style="color: var(--text-secondary);">🚚 차량:</span>
+                                <span>${order.vehicle}</span>
+                            </div>
+                            ${order.driverName ? `
+                            <div style="display: flex; gap: var(--spacing-sm);">
+                                <span style="color: var(--text-secondary);">👤 기사:</span>
+                                <span>${order.driverName} (${order.driverPhone})</span>
+                            </div>
+                            ` : ''}
+                            ${order.estimatedTime ? `
+                            <div style="display: flex; gap: var(--spacing-sm);">
+                                <span style="color: var(--text-secondary);">⏰ 예상 완료:</span>
+                                <span>${order.estimatedTime}</span>
+                            </div>
+                            ` : ''}
+                        </div>
+                        <div style="display: flex; gap: var(--spacing-sm);">
+                            ${order.driverPhone ? `<button class="btn btn-outline btn-sm" onclick="window.location.href='tel:${order.driverPhone}'">기사님께 전화</button>` : ''}
+                            <button class="btn btn-primary btn-sm btn-full" onclick="trackOrder(${order.id})">실시간 추적</button>
+                        </div>
+                    `;
+                    ongoingGrid.appendChild(card);
+                }
+
+                // Completed orders table
+                if (order.status === '배송완료') {
+                    const rowCompleted = document.createElement('tr');
+                    rowCompleted.innerHTML = `
+                        <td><strong>#${order.id}</strong></td>
+                        <td>${order.vehicle}</td>
+                        <td>${order.distance}km</td>
+                        <td>${window.utils.formatCurrency(order.price)}</td>
+                        <td>${order.completedAt}</td>
+                        <td>
+                            <button class="btn btn-ghost btn-sm" onclick="showOrderDetail(${order.id})">상세</button>
+                            <button class="btn btn-outline btn-sm" onclick="leaveReview(${order.id})">후기 작성</button>
+                        </td>
+                    `;
+                    tableBodyCompleted.appendChild(rowCompleted);
+                }
+            });
+
+            // Show empty state for ongoing if none
+            if (ongoingGrid.innerHTML === '') {
+                ongoingGrid.innerHTML = `
+                    <div style="grid-column: 1 / -1;">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">🚚</div>
+                            <h3>진행 중인 배송이 없습니다</h3>
+                            <p>새로운 배송을 신청해보세요</p>
+                            <a href="./delivery-order.html" class="btn btn-primary">배송 신청하기</a>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function showOrderDetail(orderId) {
+            const order = window.mockupData.orders.find(o => o.id === orderId);
+            if (!order) return;
+
+            const modalContent = document.getElementById('order-detail-content');
+            modalContent.innerHTML = `
+                <div style="display: grid; gap: var(--spacing-lg);">
+                    <div>
+                        <h4 style="margin-bottom: var(--spacing-md);">주문 정보</h4>
+                        <div style="display: grid; gap: var(--spacing-sm); font-size: var(--font-size-sm);">
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="color: var(--text-secondary);">주문번호:</span>
+                                <span><strong>#${order.id}</strong></span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="color: var(--text-secondary);">상태:</span>
+                                <span>${window.utils.getStatusBadge(order.status)}</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="color: var(--text-secondary);">차량:</span>
+                                <span>${order.vehicle}</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="color: var(--text-secondary);">거리:</span>
+                                <span>${order.distance}km</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 style="margin-bottom: var(--spacing-md);">배송 정보</h4>
+                        <div style="display: grid; gap: var(--spacing-sm); font-size: var(--font-size-sm);">
+                            <div>
+                                <span style="color: var(--text-secondary); display: block; margin-bottom: var(--spacing-xs);">출발지:</span>
+                                <span>${order.from}</span>
+                            </div>
+                            <div>
+                                <span style="color: var(--text-secondary); display: block; margin-bottom: var(--spacing-xs);">도착지:</span>
+                                <span>${order.to}</span>
+                            </div>
+                            ${order.driverName ? `
+                            <div>
+                                <span style="color: var(--text-secondary); display: block; margin-bottom: var(--spacing-xs);">기사님:</span>
+                                <span>${order.driverName} (${order.driverPhone})</span>
+                            </div>
+                            ` : ''}
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 style="margin-bottom: var(--spacing-md);">결제 정보</h4>
+                        <div style="display: grid; gap: var(--spacing-sm); font-size: var(--font-size-sm);">
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="color: var(--text-secondary);">결제 방법:</span>
+                                <span>${order.paymentMethod}</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="color: var(--text-secondary);">결제 금액:</span>
+                                <span style="font-size: var(--font-size-lg); font-weight: var(--font-weight-bold); color: var(--primary-color);">
+                                    ${window.utils.formatCurrency(order.price)}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            window.utils.openModal('order-detail-modal');
+        }
+
+        function trackOrder(orderId) {
+            window.utils.showToast('실시간 추적 기능은 준비중입니다', 'info');
+        }
+
+        function leaveReview(orderId) {
+            window.utils.showToast('후기 작성 페이지로 이동합니다', 'info');
+        }
+
+        function filterOrders(period, tab) {
+            window.utils.showToast(`${period || '전체'} 기간 필터 적용`, 'info', 2000);
+        }
+
+        function exportOrders() {
+            window.utils.showToast('엑셀 다운로드 기능은 준비중입니다', 'info');
+        }
+
+        // Initialize
+        loadOrders();
+    </script>
+</body>
+</html>

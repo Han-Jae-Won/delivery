@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="배달의기수 - 전국 화물운송 서비스. 다마스부터 25톤까지, 빠르고 안전한 배송">
+    <title>배달의기수 - 전국 화물운송 서비스</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="./assets/css/theme.css">
+    <link rel="stylesheet" href="./assets/css/main.css">
+    <link rel="stylesheet" href="./assets/css/components.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo">
+                🚚 배달의기수
+            </a>
+
+            <button class="menu-toggle" aria-label="메뉴 열기">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="global-nav">
+                <ul class="nav-menu">
+                    <li><a href="index.html">홈</a></li>
+                    <li><a href="./pages/delivery-order.html">배송신청하기</a></li>
+                    <li><a href="./pages/order-history.html">이용내역확인</a></li>
+                    <li><a href="./pages/vehicle-info.html">차량정보</a></li>
+                    <li><a href="./pages/dashboard.html">대시보드</a></li>
+                </ul>
+
+                <div class="nav-user">
+                    <a href="./pages/mypage.html" class="btn btn-ghost btn-sm">마이페이지</a>
+                    <a href="./pages/delivery-order.html" class="btn btn-primary btn-sm">배송신청</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>전국 어디든, 빠르고 안전하게</h1>
+                <p>
+                    다마스부터 25톤 대형 차량까지<br>
+                    실시간 배송 추적과 마일리지 적립으로 더욱 스마트한 물류 서비스
+                </p>
+                <div class="cta-buttons">
+                    <a href="./pages/delivery-order.html" class="btn btn-primary btn-lg">
+                        지금 배송신청하기 →
+                    </a>
+                    <a href="./pages/vehicle-info.html" class="btn btn-outline btn-lg">
+                        차량정보 보기
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="section">
+            <div class="container">
+                <h2 class="text-center mb-5">배달의기수만의 특별함</h2>
+
+                <div class="feature-grid">
+                    <div class="card feature-card">
+                        <div class="feature-icon">💰</div>
+                        <h3>마일리지 10% 적립</h3>
+                        <p>모든 배송 주문 시 금액의 10%를 마일리지로 적립해드립니다. 적립된 마일리지는 다음 배송 결제에 바로 사용 가능합니다.</p>
+                        <a href="./pages/mypage.html">마일리지 확인하기 →</a>
+                    </div>
+
+                    <div class="card feature-card">
+                        <div class="feature-icon">🗺️</div>
+                        <h3>전국 네트워크</h3>
+                        <p>전국 어디든 24시간 배송 가능합니다. 수도권은 물론 지방까지 빠른 배송 네트워크를 구축하고 있습니다.</p>
+                        <a href="./pages/vehicle-info.html">서비스 지역 보기 →</a>
+                    </div>
+
+                    <div class="card feature-card">
+                        <div class="feature-icon">💬</div>
+                        <h3>SMS 실시간 알림</h3>
+                        <p>배송 접수부터 완료까지 모든 과정을 SMS로 실시간 알림해드립니다. 언제 어디서나 배송 현황을 확인하세요.</p>
+                        <a href="./pages/order-history.html">배송 추적하기 →</a>
+                    </div>
+
+                    <div class="card feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>원스톱 서비스</h3>
+                        <p>상하차부터 포장까지, 배송과 관련된 모든 서비스를 한 곳에서 제공합니다. 복잡한 절차 없이 간편하게 이용하세요.</p>
+                        <a href="./pages/delivery-order.html">서비스 신청하기 →</a>
+                    </div>
+
+                    <div class="card feature-card">
+                        <div class="feature-icon">💳</div>
+                        <h3>온라인 간편결제</h3>
+                        <p>신용카드, 마일리지 등 다양한 결제 수단을 지원합니다. 카드 정보를 등록하면 더욱 빠른 결제가 가능합니다.</p>
+                        <a href="./pages/settings.html">결제수단 관리 →</a>
+                    </div>
+
+                    <div class="card feature-card">
+                        <div class="feature-icon">🚛</div>
+                        <h3>다양한 차량</h3>
+                        <p>오토바이부터 25톤 대형 차량까지 21종의 다양한 차량을 보유하고 있습니다. 화물에 맞는 최적의 차량을 선택하세요.</p>
+                        <a href="./pages/vehicle-info.html">차량정보 자세히 보기 →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Stats Section -->
+        <section class="section" style="background: var(--surface-color);">
+            <div class="container">
+                <h2 class="text-center mb-5">실시간 서비스 현황</h2>
+
+                <div class="grid grid-cols-4">
+                    <div class="card stat-card">
+                        <h3 id="stat-today-orders">156</h3>
+                        <p>오늘 배송 건수</p>
+                    </div>
+
+                    <div class="card stat-card">
+                        <h3 id="stat-total-orders">4,523</h3>
+                        <p>총 배송 건수</p>
+                    </div>
+
+                    <div class="card stat-card">
+                        <h3 id="stat-active-drivers">48</h3>
+                        <p>운행 중인 기사님</p>
+                    </div>
+
+                    <div class="card stat-card">
+                        <h3 id="stat-avg-time">42분</h3>
+                        <p>평균 배송 시간</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="section">
+            <div class="container">
+                <h2 class="text-center mb-5">이용 방법</h2>
+
+                <div class="stepper">
+                    <div class="step completed">
+                        <div class="step-number">1</div>
+                        <span class="step-label">배송정보 입력</span>
+                    </div>
+                    <div class="step completed">
+                        <div class="step-number">2</div>
+                        <span class="step-label">차량 선택</span>
+                    </div>
+                    <div class="step completed">
+                        <div class="step-number">3</div>
+                        <span class="step-label">요금 확인</span>
+                    </div>
+                    <div class="step active">
+                        <div class="step-number">4</div>
+                        <span class="step-label">결제 완료</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 mt-5">
+                    <div class="card">
+                        <h3>💡 간단한 이용 절차</h3>
+                        <p class="mb-3">출발지와 도착지를 입력하고 차량을 선택하면 자동으로 예상 요금이 계산됩니다. 결제까지 3분이면 충분합니다.</p>
+                        <a href="./pages/delivery-order.html" class="btn btn-primary">지금 시작하기</a>
+                    </div>
+
+                    <div class="card">
+                        <h3>📞 고객센터 운영</h3>
+                        <p class="mb-3">궁금한 점이 있으신가요? 고객센터(1600-2491)로 연락주시면 친절하게 안내해드립니다.</p>
+                        <a href="tel:1600-2491" class="btn btn-secondary">1600-2491</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Reviews Section -->
+        <section class="section" style="background: var(--surface-color);">
+            <div class="container">
+                <h2 class="text-center mb-5">고객 후기</h2>
+
+                <div class="grid grid-cols-3" id="reviews-container">
+                    <!-- Reviews will be loaded here via JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>서비스</h4>
+                    <ul>
+                        <li><a href="./pages/delivery-order.html">배송신청하기</a></li>
+                        <li><a href="./pages/order-history.html">이용내역확인</a></li>
+                        <li><a href="./pages/vehicle-info.html">차량정보</a></li>
+                        <li><a href="./pages/mypage.html">마이페이지</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>고객지원</h4>
+                    <ul>
+                        <li><a href="#">공지사항</a></li>
+                        <li><a href="#">자주 묻는 질문</a></li>
+                        <li><a href="#">이용약관</a></li>
+                        <li><a href="#">개인정보처리방침</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>회사정보</h4>
+                    <ul>
+                        <li>상호: 배달의기수(주)</li>
+                        <li>사업자등록번호: 486-86-00682</li>
+                        <li>대표자: 박민수</li>
+                        <li>주소: 서울특별시 강남구</li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>문의</h4>
+                    <ul>
+                        <li><a href="tel:1600-2491">전화: 1600-2491</a></li>
+                        <li><a href="mailto:info@deliveryknight.com">이메일: info@deliveryknight.com</a></li>
+                        <li>운영시간: 24시간 연중무휴</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 배달의기수(주). All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="./assets/js/mockup-data.js"></script>
+    <script src="./assets/js/navigation.js"></script>
+    <script src="./assets/js/main.js"></script>
+
+    <script>
+        // Load stats from mockup data
+        if (window.mockupData && window.mockupData.dashboard) {
+            const stats = window.mockupData.dashboard.stats;
+            document.getElementById('stat-today-orders').textContent = window.utils.formatNumber(stats.todayOrders);
+            document.getElementById('stat-total-orders').textContent = window.utils.formatNumber(stats.totalOrders);
+            document.getElementById('stat-active-drivers').textContent = stats.activeDrivers;
+            document.getElementById('stat-avg-time').textContent = stats.avgDeliveryTime + '분';
+        }
+
+        // Load recent reviews
+        if (window.mockupData && window.mockupData.reviews) {
+            const reviewsContainer = document.getElementById('reviews-container');
+            const reviews = window.mockupData.reviews.slice(0, 3);
+
+            reviews.forEach(review => {
+                const stars = '⭐'.repeat(review.rating);
+                const reviewHTML = `
+                    <div class="card">
+                        <div style="margin-bottom: var(--spacing-sm); color: var(--accent-color);">${stars}</div>
+                        <p style="margin-bottom: var(--spacing-md);">"${review.comment}"</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center; font-size: var(--font-size-sm); color: var(--text-tertiary);">
+                            <span>${review.userName}</span>
+                            <span>${review.date}</span>
+                        </div>
+                    </div>
+                `;
+                reviewsContainer.innerHTML += reviewHTML;
+            });
+        }
+    </script>
+</body>
+</html>

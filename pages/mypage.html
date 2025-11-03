@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마이페이지 - 배달의기수</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="../index.html" class="logo">
+                🚚 배달의기수
+            </a>
+
+            <button class="menu-toggle" aria-label="메뉴 열기">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="global-nav">
+                <ul class="nav-menu">
+                    <li><a href="../index.html">홈</a></li>
+                    <li><a href="./delivery-order.html">배송신청하기</a></li>
+                    <li><a href="./order-history.html">이용내역확인</a></li>
+                    <li><a href="./vehicle-info.html">차량정보</a></li>
+                    <li><a href="./dashboard.html">대시보드</a></li>
+                </ul>
+
+                <div class="nav-user">
+                    <a href="./mypage.html" class="btn btn-ghost btn-sm">마이페이지</a>
+                    <a href="./delivery-order.html" class="btn btn-primary btn-sm">배송신청</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="breadcrumb"></div>
+                <h1>마이페이지</h1>
+                <p>회원 정보 및 마일리지를 관리하세요</p>
+            </div>
+
+            <!-- User Info Card -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--spacing-lg);">
+                        <div style="display: flex; align-items: center; gap: var(--spacing-lg);">
+                            <div style="width: 80px; height: 80px; border-radius: 50%; background: var(--primary-gradient); display: flex; align-items: center; justify-content: center; color: white; font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold);">
+                                <span id="user-initial">홍</span>
+                            </div>
+                            <div>
+                                <h2 style="margin-bottom: var(--spacing-xs);" id="user-name">홍길동</h2>
+                                <div style="display: flex; gap: var(--spacing-md); align-items: center; color: var(--text-secondary); font-size: var(--font-size-sm);">
+                                    <span id="user-email">hong@example.com</span>
+                                    <span>|</span>
+                                    <span id="user-phone">010-1234-5678</span>
+                                    <span id="user-role-badge"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <a href="./settings.html" class="btn btn-outline">설정</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-4 mb-4">
+                <div class="card stat-card">
+                    <h3 id="stat-mileage">25,000원</h3>
+                    <p>보유 마일리지</p>
+                </div>
+
+                <div class="card stat-card">
+                    <h3 id="stat-orders">12</h3>
+                    <p>총 주문 건수</p>
+                </div>
+
+                <div class="card stat-card">
+                    <h3 id="stat-saved-addresses">3</h3>
+                    <p>저장된 주소</p>
+                </div>
+
+                <div class="card stat-card">
+                    <h3 id="stat-saved-cards">3</h3>
+                    <p>등록된 카드</p>
+                </div>
+            </div>
+
+            <!-- Main Grid -->
+            <div class="grid grid-cols-2">
+                <!-- Mileage Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <h3 class="card-title">마일리지</h3>
+                            <button class="btn btn-ghost btn-sm" onclick="showAllMileageHistory()">전체 내역 →</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div style="background: var(--primary-gradient); color: white; padding: var(--spacing-lg); border-radius: var(--radius-lg); text-align: center; margin-bottom: var(--spacing-lg);">
+                            <div style="font-size: var(--font-size-sm); opacity: 0.9; margin-bottom: var(--spacing-xs);">보유 마일리지</div>
+                            <div style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold);" id="mileage-balance">25,000원</div>
+                            <div style="font-size: var(--font-size-xs); opacity: 0.8; margin-top: var(--spacing-sm);">마일리지는 배송 주문 시 사용 가능합니다</div>
+                        </div>
+
+                        <h4 style="margin-bottom: var(--spacing-md); font-size: var(--font-size-base);">최근 내역</h4>
+                        <div id="mileage-history" style="max-height: 200px; overflow-y: auto;">
+                            <!-- Mileage history will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Saved Addresses Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <h3 class="card-title">저장된 주소</h3>
+                            <button class="btn btn-ghost btn-sm" onclick="addNewAddress()">+ 추가</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="saved-addresses" style="display: grid; gap: var(--spacing-md);">
+                            <!-- Saved addresses will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Saved Cards -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h3 class="card-title">등록된 카드</h3>
+                        <button class="btn btn-ghost btn-sm" onclick="addNewCard()">+ 추가</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div id="saved-cards" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--spacing-md);">
+                        <!-- Saved cards will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Orders -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h3 class="card-title">최근 주문</h3>
+                        <a href="./order-history.html" class="btn btn-ghost btn-sm">전체 보기 →</a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-container">
+                        <table class="data-table" id="recent-orders-table">
+                            <thead>
+                                <tr>
+                                    <th>주문번호</th>
+                                    <th>차량</th>
+                                    <th>출발지</th>
+                                    <th>도착지</th>
+                                    <th>요금</th>
+                                    <th>상태</th>
+                                    <th>주문일시</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Recent orders will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-bottom">
+                <p>&copy; 2025 배달의기수(주). All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../assets/js/mockup-data.js"></script>
+    <script src="../assets/js/navigation.js"></script>
+    <script src="../assets/js/main.js"></script>
+
+    <script>
+        // Load user data
+        function loadUserData() {
+            if (!window.currentUser) return;
+
+            const user = window.currentUser;
+
+            document.getElementById('user-initial').textContent = user.name.charAt(0);
+            document.getElementById('user-name').textContent = user.name;
+            document.getElementById('user-email').textContent = user.email;
+            document.getElementById('user-phone').textContent = user.phone;
+            document.getElementById('user-role-badge').innerHTML = window.utils.getStatusBadge(user.role);
+
+            document.getElementById('stat-mileage').textContent = window.utils.formatCurrency(user.mileage);
+            document.getElementById('stat-orders').textContent = user.orders;
+            document.getElementById('mileage-balance').textContent = window.utils.formatCurrency(user.mileage);
+        }
+
+        // Load mileage history
+        function loadMileageHistory() {
+            const container = document.getElementById('mileage-history');
+
+            if (window.mockupData && window.mockupData.mileageHistory) {
+                window.mockupData.mileageHistory.forEach(item => {
+                    const historyItem = document.createElement('div');
+                    historyItem.style.cssText = 'padding: var(--spacing-md); border-bottom: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center;';
+
+                    const isEarned = item.type === '적립';
+                    historyItem.innerHTML = `
+                        <div>
+                            <div style="font-weight: var(--font-weight-medium); margin-bottom: var(--spacing-xs);">${item.description}</div>
+                            <div style="font-size: var(--font-size-sm); color: var(--text-tertiary);">${item.date}</div>
+                        </div>
+                        <div style="font-weight: var(--font-weight-bold); color: ${isEarned ? 'var(--success-color)' : 'var(--error-color)'};">
+                            ${isEarned ? '+' : ''}${window.utils.formatNumber(item.amount)}원
+                        </div>
+                    `;
+                    container.appendChild(historyItem);
+                });
+            }
+        }
+
+        // Load saved addresses
+        function loadSavedAddresses() {
+            const container = document.getElementById('saved-addresses');
+
+            if (window.mockupData && window.mockupData.savedAddresses) {
+                document.getElementById('stat-saved-addresses').textContent = window.mockupData.savedAddresses.length;
+
+                window.mockupData.savedAddresses.forEach(address => {
+                    const addressCard = document.createElement('div');
+                    addressCard.style.cssText = 'padding: var(--spacing-md); background: var(--surface-hover); border-radius: var(--radius-md);';
+                    addressCard.innerHTML = `
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: var(--spacing-sm);">
+                            <span class="badge badge-info">${address.label}</span>
+                            <div style="display: flex; gap: var(--spacing-xs);">
+                                <button class="btn btn-ghost btn-sm" onclick="editAddress(${address.id})">수정</button>
+                                <button class="btn btn-ghost btn-sm" onclick="deleteAddress(${address.id})">삭제</button>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: var(--spacing-xs);">${address.address}</div>
+                        <div style="font-size: var(--font-size-sm); color: var(--text-secondary);">${address.phone}</div>
+                    `;
+                    container.appendChild(addressCard);
+                });
+            }
+        }
+
+        // Load saved cards
+        function loadSavedCards() {
+            const container = document.getElementById('saved-cards');
+
+            if (window.mockupData && window.mockupData.cards) {
+                document.getElementById('stat-saved-cards').textContent = window.mockupData.cards.length;
+
+                window.mockupData.cards.forEach(card => {
+                    const cardElement = document.createElement('div');
+                    cardElement.style.cssText = 'padding: var(--spacing-lg); background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: var(--radius-lg); color: white;';
+                    cardElement.innerHTML = `
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: var(--spacing-lg);">
+                            <div style="font-weight: var(--font-weight-bold); font-size: var(--font-size-lg);">${card.bankName}</div>
+                            ${card.isDefault ? '<span class="badge badge-warning">기본</span>' : ''}
+                        </div>
+                        <div style="font-size: var(--font-size-2xl); font-family: var(--font-family-mono); letter-spacing: 0.1em; margin-bottom: var(--spacing-md);">
+                            **** **** **** ${card.last4}
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div style="font-size: var(--font-size-sm); opacity: 0.9;">유효기간: ${card.expiry}</div>
+                            <div style="display: flex; gap: var(--spacing-xs);">
+                                <button class="btn btn-ghost btn-sm" style="color: white; border-color: white;" onclick="setDefaultCard(${card.id})">
+                                    ${card.isDefault ? '기본 카드' : '기본으로 설정'}
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(cardElement);
+                });
+            }
+        }
+
+        // Load recent orders
+        function loadRecentOrders() {
+            const tableBody = document.querySelector('#recent-orders-table tbody');
+
+            if (window.mockupData && window.mockupData.orders && window.currentUser) {
+                const userOrders = window.mockupData.orders
+                    .filter(order => order.userId === window.currentUser.id)
+                    .slice(0, 5);
+
+                userOrders.forEach(order => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td><strong>#${order.id}</strong></td>
+                        <td>${order.vehicle}</td>
+                        <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${order.from}</td>
+                        <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${order.to}</td>
+                        <td>${window.utils.formatCurrency(order.price)}</td>
+                        <td>${window.utils.getStatusBadge(order.status)}</td>
+                        <td>${order.createdAt}</td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            }
+        }
+
+        // Actions
+        function showAllMileageHistory() {
+            window.utils.showToast('마일리지 전체 내역 페이지로 이동합니다', 'info');
+        }
+
+        function addNewAddress() {
+            window.utils.showToast('주소 추가 기능은 준비중입니다', 'info');
+        }
+
+        function editAddress(id) {
+            window.utils.showToast(`주소 ${id} 수정 기능은 준비중입니다`, 'info');
+        }
+
+        function deleteAddress(id) {
+            if (confirm('이 주소를 삭제하시겠습니까?')) {
+                window.utils.showToast('주소가 삭제되었습니다', 'success');
+            }
+        }
+
+        function addNewCard() {
+            window.utils.showToast('카드 추가 기능은 준비중입니다', 'info');
+        }
+
+        function setDefaultCard(id) {
+            window.utils.showToast('기본 카드가 설정되었습니다', 'success');
+        }
+
+        // Initialize
+        loadUserData();
+        loadMileageHistory();
+        loadSavedAddresses();
+        loadSavedCards();
+        loadRecentOrders();
+    </script>
+</body>
+</html>

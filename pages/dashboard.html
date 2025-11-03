@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>대시보드 - 배달의기수</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="../index.html" class="logo">
+                🚚 배달의기수
+            </a>
+
+            <button class="menu-toggle" aria-label="메뉴 열기">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="global-nav">
+                <ul class="nav-menu">
+                    <li><a href="../index.html">홈</a></li>
+                    <li><a href="./delivery-order.html">배송신청하기</a></li>
+                    <li><a href="./order-history.html">이용내역확인</a></li>
+                    <li><a href="./vehicle-info.html">차량정보</a></li>
+                    <li><a href="./dashboard.html">대시보드</a></li>
+                </ul>
+
+                <div class="nav-user">
+                    <a href="./mypage.html" class="btn btn-ghost btn-sm">마이페이지</a>
+                    <a href="./delivery-order.html" class="btn btn-primary btn-sm">배송신청</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="breadcrumb"></div>
+                <h1>대시보드</h1>
+                <p>실시간 배송 현황 및 통계를 확인하세요</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-4 mb-5">
+                <div class="card stat-card">
+                    <h3 id="stat-today">156</h3>
+                    <p>오늘 배송 건수</p>
+                </div>
+
+                <div class="card stat-card">
+                    <h3 id="stat-total">4,523</h3>
+                    <p>총 배송 건수</p>
+                </div>
+
+                <div class="card stat-card">
+                    <h3 id="stat-drivers">48</h3>
+                    <p>운행 중인 기사님</p>
+                </div>
+
+                <div class="card stat-card">
+                    <h3 id="stat-revenue">15.6억</h3>
+                    <p>총 매출</p>
+                </div>
+            </div>
+
+            <!-- Main Grid -->
+            <div class="grid grid-cols-2">
+                <!-- Order Trend Chart -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">주간 배송 추이</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="order-trend-chart" style="height: 300px; display: flex; align-items: flex-end; gap: var(--spacing-md); justify-content: space-between;">
+                            <!-- Chart bars will be generated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">최근 활동</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="recent-activity" style="max-height: 300px; overflow-y: auto;">
+                            <!-- Activity items will be generated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Orders Table -->
+            <div class="card mt-5">
+                <div class="card-header">
+                    <h3 class="card-title">최근 주문</h3>
+                </div>
+                <div class="card-body">
+                    <div class="table-container">
+                        <table class="data-table" id="orders-table">
+                            <thead>
+                                <tr>
+                                    <th>주문번호</th>
+                                    <th>고객명</th>
+                                    <th>차량</th>
+                                    <th>출발지</th>
+                                    <th>도착지</th>
+                                    <th>거리</th>
+                                    <th>요금</th>
+                                    <th>상태</th>
+                                    <th>주문일시</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Orders will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-bottom">
+                <p>&copy; 2025 배달의기수(주). All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../assets/js/mockup-data.js"></script>
+    <script src="../assets/js/navigation.js"></script>
+    <script src="../assets/js/main.js"></script>
+
+    <script>
+        // Load dashboard stats
+        if (window.mockupData && window.mockupData.dashboard) {
+            const stats = window.mockupData.dashboard.stats;
+
+            document.getElementById('stat-today').textContent = window.utils.formatNumber(stats.todayOrders);
+            document.getElementById('stat-total').textContent = window.utils.formatNumber(stats.totalOrders);
+            document.getElementById('stat-drivers').textContent = stats.activeDrivers;
+            document.getElementById('stat-revenue').textContent = (stats.revenue / 100000000).toFixed(1) + '억';
+
+            // Load order trend chart
+            const chartContainer = document.getElementById('order-trend-chart');
+            const maxOrders = Math.max(...stats.orderTrend.map(d => d.orders));
+
+            window.mockupData.dashboard.orderTrend.forEach(data => {
+                const barHeight = (data.orders / maxOrders) * 280;
+                const barHTML = `
+                    <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--spacing-xs);">
+                        <div style="font-size: var(--font-size-xs); color: var(--text-tertiary);">${data.orders}</div>
+                        <div style="width: 100%; height: ${barHeight}px; background: var(--primary-gradient); border-radius: var(--radius-md);"></div>
+                        <div style="font-size: var(--font-size-sm); color: var(--text-secondary); font-weight: var(--font-weight-medium);">${data.date}</div>
+                    </div>
+                `;
+                chartContainer.innerHTML += barHTML;
+            });
+
+            // Load recent activity
+            const activityContainer = document.getElementById('recent-activity');
+            window.mockupData.dashboard.recentActivity.forEach(activity => {
+                const activityHTML = `
+                    <div style="padding: var(--spacing-md); border-bottom: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div style="font-weight: var(--font-weight-medium); margin-bottom: var(--spacing-xs);">${activity.message}</div>
+                            <div style="font-size: var(--font-size-sm); color: var(--text-tertiary);">
+                                ${activity.user || activity.orderId || ''}
+                            </div>
+                        </div>
+                        <div style="font-size: var(--font-size-sm); color: var(--text-secondary);">${activity.time}</div>
+                    </div>
+                `;
+                activityContainer.innerHTML += activityHTML;
+            });
+        }
+
+        // Load recent orders
+        if (window.mockupData && window.mockupData.orders) {
+            const tableBody = document.querySelector('#orders-table tbody');
+
+            window.mockupData.orders.forEach(order => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>#${order.id}</td>
+                    <td>${order.userName}</td>
+                    <td>${order.vehicle}</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${order.from}</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${order.to}</td>
+                    <td>${order.distance}km</td>
+                    <td>${window.utils.formatCurrency(order.price)}</td>
+                    <td>${window.utils.getStatusBadge(order.status)}</td>
+                    <td>${order.createdAt}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+    </script>
+</body>
+</html>
